@@ -3,13 +3,13 @@ To study the metabolic roles of uncultivated bacterioplankton species in the nor
 
 ### What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you work and manage your available space!)
 
-Type of biological data
+Type of biological data:
 Oxygen levels - says something about the organisms that live there. 
 Metadata (“data about the data”) - what conditions the data (DNA/RNA) was collected under.. The biological data is a subset of the metadata.
-They collected different samples with varying oxygen level (different DO concentration).
+They collected different samples with varying oxygen levels (different DO concentration).
 
-Type of sequence data
-Metagenomic DNA and metatranscriptomic RNA?
+Type of sequenced data:
+Metagenomic DNA and metatranscriptomic RNA
 
 ### How will you organize your data?
 Probably with an Excel spreadsheet, making sure we follow some rules to make it easy to read, for example, writing one sample per row, not using spaces, etc. 
@@ -62,7 +62,7 @@ Basic analyses that we should do:
 
 We have 2 months to do the project and we should meet the following deadlines.
 
-![alt text](https://github.com/crisims/GA/raw/master/Deadlines.png "añsldjkf")
+![alt text](https://github.com/crisims/GA/raw/master/Deadlines2.png)
 
 
 ### Conclusions
