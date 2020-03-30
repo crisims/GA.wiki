@@ -62,6 +62,7 @@ Basic analyses that we should do:
 
 We have 2 months to do the project and we should meet the following deadlines.
 
+![alt text](https://github.com/crisims/GA/raw/master/Deadlines.png "añsldjkf")
 
 
 ### Conclusions
