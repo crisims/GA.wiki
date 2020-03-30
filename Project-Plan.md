@@ -1,5 +1,3 @@
-# PROJECT PLAN
-
 ###  What is the aim of your project? What question(s) do you want to answer with your research?
 To study the metabolic roles of uncultivated bacterioplankton species in the northern Gulf of Mexico “Dead Zone”
 
