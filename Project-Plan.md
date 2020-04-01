@@ -64,21 +64,3 @@ We have 2 months to do the project and we should meet the following deadlines.
 
 ![alt text](https://github.com/crisims/GA/raw/master/Deadlines2.png)
 
-
-### Conclusions
-
-Our results provide the first information on the likely potential function and activity of these taxa
-during hypoxia in the shallow nGOM, and suggest novel roles for some of these groups that possibly reflect sublineage-specific adaptations. The results indicate active metabolism in all groups, including prevalent aerobic respiration, with concurrent expression of genes for nitrate reduction in SAR406 and SAR202, and
-dissimilatory nitrite reduction to ammonia and sulfur reduction by SAR406.
-
-We also report a variety of active heterotrophic carbon processing mechanisms, including degradation of complex carbohydrate compounds by SAR406, SAR202, ACD39, and PAUC34f.
-
-
-SAR202
-SAR406
-MGII: an archaeal clade often found in marine and sedimentary environments. 
-ACD39.
-PAUC34f.
-
-Subset of data: We’re only using some % of the total amount of reads.
-We will therefore get slightly different results compared to the study. It will significantly reduce the running time. It will change the number of species a bit, and we will get less complete genomes.
