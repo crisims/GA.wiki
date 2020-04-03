@@ -58,9 +58,17 @@ Basic analyses that we should do:
 * [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
 * [BWA](http://bio-bwa.sourceforge.net/bwa.shtml)
 
+### Data Organization
+This is the structure that I plan to follow to keep the data organized:
+
+
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Data_organization.png)
+
+
+
 ### What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyze the data?
 
 We have 2 months to do the project and we should meet the following deadlines.
 
-![alt text](https://github.com/crisims/GA/raw/master/Deadlines2.png)
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Deadlines2.png)
 
