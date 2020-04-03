@@ -44,7 +44,7 @@ Basic analyses that we should do:
 |Basic phylogenetic placement to bins|Protein sequences|PhyloPhlan|~6 hours (2 cores)|genome file + multifasta (.faa)|Newick tree file + PhyloXML file|
 |Reads preprocessing|Illumina|Trimmomatic| | |
 |Mapping/Aligner|(DNA &) Bacterial RNA|BWA|~ 4-6 h (2 cores)|fasta/fastq|Alignment in SAM format|
-|Analyses of activity| |DESeq2 (R library)| Variable|Alignment file + genomics features file (SAM and GFF3) |
+|Analyses of activity|  |BWA/HTSeq| ~4-6 hours (using 2 cores)| fasta/fastq & SAM | SAM + Result files|
 
 
 ### Softwares and their tutorials:
