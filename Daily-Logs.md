@@ -4,4 +4,7 @@
 Finished the first draft of the "Project Plan" and started to get familiar with using UPPMAX on the terminal
 
 ### 3/04
-Started trying to do analysis and loading modules
+Started trying to do analysis and loading modules. Softwares done:
+- FastQC, finished.
+- Created and submitted batch job for the Megahit analysis. On-going.
+- Made some changes to the Project Plan
