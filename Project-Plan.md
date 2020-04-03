@@ -14,6 +14,11 @@ Metagenomic DNA and metatranscriptomic RNA
 ### How will you organize your data?
 Probably with an Excel spreadsheet, making sure we follow some rules to make it easy to read, for example, writing one sample per row, not using spaces, etc. 
 
+Furthermore, this is the structure that I plan to follow to keep the data organized:
+
+
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Data_organization.png)
+
 ### Most relevant analyses? What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
 Most important step - construction of genomes
 Most important analysis - annotation of genes and metabolic construction
@@ -57,13 +62,6 @@ Basic analyses that we should do:
 * [PhyloPhlan](https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes)
 * [Trimmomatic](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
 * [BWA](http://bio-bwa.sourceforge.net/bwa.shtml)
-
-### Data Organization
-This is the structure that I plan to follow to keep the data organized:
-
-
-![alt text](https://github.com/crisims/GA/raw/master/screenshots/Data_organization.png)
-
 
 
 ### What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyze the data?
