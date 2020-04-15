@@ -7,4 +7,8 @@ Finished the first draft of the "Project Plan" and started to get familiar with 
 Started trying to do analysis and loading modules. Softwares done:
 - FastQC, finished.
 - Created and submitted batch job for the Megahit analysis. On-going.
-- Made some changes to the Project Plan
+- Made some changes to the Project Plan.
+
+### 15/04
+- Rewrote the batch job for Megahit since it gave some errors, now it seems to be running well.
+- Today I decided that I'm going to do Trimmomatic as well for the raw RNA data, and started writing the batch job for it.
