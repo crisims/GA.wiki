@@ -12,3 +12,8 @@ Started trying to do analysis and loading modules. Softwares done:
 ### 15/04
 - Rewrote the batch job for Megahit since it gave some errors, now it seems to be running well.
 - Today I decided that I'm going to do Trimmomatic as well for the raw RNA data, and started writing the batch job for it.
+
+### 16/04
+- The Megahit batch jobs run without any problems and the results seem to be fine.
+- Today I finished the batch job for Trimmomatic and run it. 
+- Also reorganized the Git contents, since at the beginning I was adding the results from the analysis to the git. 
