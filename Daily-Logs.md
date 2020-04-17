@@ -17,3 +17,7 @@ Started trying to do analysis and loading modules. Softwares done:
 - The Megahit batch jobs run without any problems and the results seem to be fine.
 - Today I finished the batch job for Trimmomatic and run it. 
 - Also reorganized the Git contents, since at the beginning I was adding the results from the analysis to the git. 
+
+### 17/04
+- Started the "Results and Discussion" page to explain as I do them all the softwares run, and the outputs obtained.
+- Started writing batch job for MetaQUAST
