@@ -10,12 +10,13 @@ Analyses done so far:
 
 ## 1. Reads preprocessing
 
-#### Quality Control: FASTQC
+#### 1.1 Quality Control: FASTQC
 
-It will check the quality of the short reads. 
+FASTQC will evaluate the quality of our starting data, before we perform any other analysis. So, we can have
+an idea of what our reads look like and, if necessary, we could trim low quality parts. FASTQC takes as input fastqc files and outputs a report with graphic representations of the reads. 
 
-- What is the structure of a FASTQ file?
-
+- **What is the structure of a FASTQ file?** \
+It's constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score. Example:\
 	@SRR039902.sra.1 \
 	GATAAGTGGCAAATATAACTATCGTATGCCGTCT \
 	+SRR039902.sra.1 \
@@ -33,25 +34,37 @@ It will check the quality of the short reads.
 --------
 #### Results: FASTQC
 
-* DNA trimmed: Per base sequence quality
-\
+* DNA trimmed: Per base sequence quality \
+All the reads seem to have a good quality, having all of them a quality score higher than 30.
+\ 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_dna_trimmed.png)
 
-* RNA untrimmed: Per base sequence quality
+* RNA untrimmed: Per base sequence quality \
+The RNA reads on the other hand, some of them have quite low scores, reaching quality scores of 16. So in this case it looks advisable to trim the data. 
 \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_rna_untrimmed.png)
 
 ------------
-#### Quality Control: Trimmomatic
+#### 1.2 Trimming: Trimmomatic
 
 - How many reads have been discarded after trimming?
 - How can this affect your future analyses and results?
 - How is the quality of your data after trimming?
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+\
+#### Results: FASTQC
+
+* RNA trimmed: Per base sequence quality \
+After trimming the RNA reads seem to have improved their quality, now all of them have quality scores higher than 30. 
+\
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_rna_trimmed.png)
 
 ----------
 
 ## 2. Metagenome assembly
+
+#### Megahit
+
 
 - What information can you get from the plots and reports given by the assembler (if you get any)?
 - What intermediate steps generate informative output about the assembly?
