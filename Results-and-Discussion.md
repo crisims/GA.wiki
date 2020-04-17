@@ -1,4 +1,4 @@
-This page will keep track of the analyses done, the results obtained and an interpretation of these. 
+This page will keep track of the analyses done, the results obtained and an interpretation of these. The results that we obtain are not going to be exactly the same as on the paper, since the original data used took up a lot of space we are only using a subset of that one.  
 
 ---------
 
@@ -23,9 +23,9 @@ It's constituted by 4 lines each of them representing the sequence identifier, t
 	+SRR039902.sra.1 \
 	IIIIIIIIIIIIIIIIIIIIIIIII3I0I<I4II 
 
-
-- How is the quality of the data stored in the FASTQ files? How are paired reads identified?
-
+- **How is the quality of the data stored in the FASTQ files? How are paired reads identified?** \
+Paired reads have the same filename and then and underscore indicating which pair. For example, SRR4342129_1 and 
+SRR4342129_2 are paired reads. 
 
 - How is the quality of your data?
 
@@ -51,15 +51,22 @@ The RNA reads on the other hand, some of them have quite low scores, reaching qu
 
 Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can pose a real problem depending on the library preparation and downstream application. [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
 
-- How many reads have been discarded after trimming?
-- How can this affect your future analyses and results?
-- How is the quality of your data after trimming?
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+- **How many reads have been discarded after trimming?** \
+
+- **How can this affect your future analyses and results?** \
+
+- **How is the quality of your data after trimming?** \
+All the sequences have a quality score higher than 30. Which is an improvement from the original results.
+
+- **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  \
+- LEADING: Cut bases off the start of a read, if below a threshold quality
+- TRAILING: Cut bases off the end of a read, if below a threshold quality
+- SLIDING WINDOW: Perform a sliding window trimming, cutting once the average quality within the window falls below. threshold.
 \
 #### Results: FASTQC
 
 * **RNA trimmed**: Per base sequence quality \
-After trimming the RNA reads seem to have improved their quality, now all of them have quality scores higher than 30. 
+After trimming the RNA reads and repeating the FASTQC on the trimmed reads, they seem to have improved their quality, now all of them have quality scores higher than 30. 
 \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_rna_trimmed.png)
 
@@ -71,16 +78,29 @@ After trimming the RNA reads seem to have improved their quality, now all of the
 
 An assembler especially designed for large and complex metagenomics NGS reads. [Script](https://github.com/crisims/GA/blob/master/commands/2_megahit1.sh)
 
+- **What information can you get from the plots and reports given by the assembler (if you get any)?** \
 
-- What information can you get from the plots and reports given by the assembler (if you get any)?
-- What intermediate steps generate informative output about the assembly?
-- How many contigs do you expect? How many do you obtain?
-- What is the difference between a ‘contig’ and a ‘unitig’?
-- What is the difference between a ‘contig’ and a ‘scaffold’?
-- What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
-- Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
-- How different do different assemblers perform for the same data?
-- Can you see any other letter appart from AGTC in your assembly? If so, what are those?
+- **What intermediate steps generate informative output about the assembly?** \
+
+- **How many contigs do you expect? How many do you obtain?** \
+In the article they utilized all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
+
+- **What is the difference between a ‘contig’ and a ‘unitig’?** \
+Contig: There are segments of DNA overlapped and together they represent a DNA region. They are important because they give the opportunity of studying a complete genome especially if specific genes want to be analyzed. Unitigs: They are special kind of contigs and they are fully consistent with all the data: reads, overlaps and mate constraints.
+
+- **What is the difference between a ‘contig’ and a ‘scaffold’?** \
+Scaffolds are single sequences integrated for one or more contigs but it is ordered and oriented with distances assigned to the gaps between the contigs.
+
+- **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?** \
+
+
+- **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?** \
+I guess is the same thing as we did manually doing first FASTQC and then improving the reads with Trimmomatic. 
+
+- **How different do different assemblers perform for the same data?** \
+
+- **Can you see any other letter appart from AGTC in your assembly? If so, what are those**? \
+
 
 
 ---------
@@ -91,9 +111,19 @@ An assembler especially designed for large and complex metagenomics NGS reads. [
 
 Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies. [Script](https://github.com/crisims/GA/blob/master/commands/2.5_metaq.sh)
 
-- What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-- How does your assembly compare with the reference assembly? What can have caused the differences?
-- Why do you think your assembly is better/worse than the public one?
-- When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.
-- Is this expected?
-- Does that mean your assembly is bad? Why?
+- **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** \
+
+- **How does your assembly compare with the reference assembly? What can have caused the differences?** \
+
+- **Why do you think your assembly is better/worse than the public one?** \
+ 
+- **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.** \
+
+- **Is this expected?** \
+
+- **Does that mean your assembly is bad? Why?** \
+
+#### Results:
+
+------
+
