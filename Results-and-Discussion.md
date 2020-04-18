@@ -6,6 +6,7 @@ Analyses done so far:
 - Reads preprocessing: quality control & trimming -> FASTQC/Trimmomatic
 - Metagenome assembly -> Megahit
 - Metagenome evaluation -> MetaQuast
+- Binning --> Metabat
 
 ---------
 
@@ -78,10 +79,6 @@ After trimming the RNA reads and repeating the FASTQC on the trimmed reads, they
 
 An assembler especially designed for large and complex metagenomics NGS reads. [Script](https://github.com/crisims/GA/blob/master/commands/2_megahit1.sh)
 
-- **What information can you get from the plots and reports given by the assembler (if you get any)?** \
-
-- **What intermediate steps generate informative output about the assembly?** \
-
 - **How many contigs do you expect? How many do you obtain?** \
 In the article they utilized all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
 
@@ -99,6 +96,7 @@ I guess is the same thing as we did manually doing first FASTQC and then improvi
 
 - **How different do different assemblers perform for the same data?** \
 
+
 - **Can you see any other letter appart from AGTC in your assembly? If so, what are those**? \
 
 
@@ -112,18 +110,35 @@ I guess is the same thing as we did manually doing first FASTQC and then improvi
 Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies. [Script](https://github.com/crisims/GA/blob/master/commands/2.5_metaq.sh)
 
 - **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** \
+N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly, N90 is the same concept but for the cover of the 90% of the assembly.
 
 - **How does your assembly compare with the reference assembly? What can have caused the differences?** \
 
+
 - **Why do you think your assembly is better/worse than the public one?** \
  
-- **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.** \
 
-- **Is this expected?** \
+- **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.Is this expected? Does that mean your assembly is bad? Why?** \
 
-- **Does that mean your assembly is bad? Why?** \
 
 #### Results:
 
 ------
+
+## 3 Binning
+
+#### Metabat
+
+After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency.
+
+- **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?** \
+
+- **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.** \
+
+- **Do the numbers add up? Is this expected? What does it mean?**
+
+#### Results:
+
+
+------------
 
