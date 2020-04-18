@@ -20,4 +20,5 @@ Started trying to do analysis and loading modules. Softwares done:
 
 ### 17/04
 - Started the "Results and Discussion" page to explain as I do them all the softwares run, and the outputs obtained.
-- Started writing batch job for MetaQUAST
+- Started writing batch job for MetaQUAST.
+- Submitted the batch job for Metaquast and finished running without problem
