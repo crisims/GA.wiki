@@ -18,7 +18,7 @@ FastQC will evaluate the quality of our starting data, before we perform any oth
 an idea of what our reads look like and, if necessary, we could trim low quality parts. FastQC takes as input fastqc files and outputs a report with graphic representations of the reads. [Script](https://github.com/crisims/GA/blob/master/commands/1_fastqc.sh)
 
 - **What is the structure of a FASTQ file?** \
-It's constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score for the sequence (in ASCII characters). Example:\
+It is constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score for the sequence (in ASCII characters). Example:\
 	@SRR039902.sra.1 \
 	GATAAGTGGCAAATATAACTATCGTATGCCGTCT \
 	+SRR039902.sra.1 \
@@ -35,7 +35,7 @@ SRR4342129_2 are paired reads.
 Check "Results:FastQC" section below.
 
 - **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?** \
-We only find issues in the RNA data, since it's not trimmed, and this might be because it contains adaptors at the end of the sequence, which would be confirmed with the fastqc graph, since the quality decreases considerable towards the end of the sequence. 
+We only find issues in the RNA data, since it is not trimmed, and this might be because it contains adaptors at the end of the sequence, which would be confirmed with the fastqc graph, since the quality decreases considerable towards the end of the sequence. 
 
 --------
 #### Results: FastQC
@@ -53,7 +53,7 @@ The RNA reads on the other hand, some of them have quite low scores, reaching qu
 ------------
 #### 1.2 Trimming: Trimmomatic
 
-Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it's better to remove them. Our data is paired-end Illumina reads, so we will be using the pair-end mode Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired).  [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
+Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it is better to remove them. Our data is paired-end Illumina reads, so we will be using the pair-end mode Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired).  [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
 
 - **How many reads have been discarded after trimming?** \
 The first time that Trimmomatic was run, 864.184 reads were discarded, but because this is 2/3 of our total RNA reads, it was decided to rerun Trimmomatic using loser parameters, so we wouldn't end up with so many discarded reads. 
@@ -65,9 +65,9 @@ Because the data is of better quality, it is expected to get more accurate resul
 All the sequences have a quality score higher than 30. Which is an improvement from the original results.
 
 - **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  \
-LEADING: cut bases off the start of a read, if below a threshold quality. \
-TRAILING: cut bases off the end of a read, if below a threshold quality. \
-SLIDING WINDOW: perform a sliding window trimming, cutting once the average quality within the window falls below threshold.
+LEADING: removes bases off the start of a read, if they are below a threshold quality set. \
+TRAILING:removes bases off the end of a read, if they are below a threshold quality set. \
+SLIDING WINDOW: performs a sliding window trimming, cutting if the average quality within the window falls below the quality threshold set.
 
 #### Results: FastQC
 
