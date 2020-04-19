@@ -18,11 +18,13 @@ FastQC will evaluate the quality of our starting data, before we perform any oth
 an idea of what our reads look like and, if necessary, we could trim low quality parts. FastQC takes as input fastqc files and outputs a report with graphic representations of the reads. [Script](https://github.com/crisims/GA/blob/master/commands/1_fastqc.sh)
 
 - **What is the structure of a FASTQ file?** \
-It's constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score. Example:\
+It's constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score for the sequence (in ASCII characters). Example:\
 	@SRR039902.sra.1 \
 	GATAAGTGGCAAATATAACTATCGTATGCCGTCT \
 	+SRR039902.sra.1 \
 	IIIIIIIIIIIIIIIIIIIIIIIII3I0I<I4II \
+The Quality Score (Q Score) of a base is an integer value representing the estimated probability of an error (the base being incorrect). If P is the error probability, then: P = 10-Q/10 Q = -10 log10(P).
+
 If the data is paired, a second file is created with the reverse reads, containing the same headers in the same order. 
 
 - **How is the quality of the data stored in the FASTQ files? How are paired reads identified?** \
@@ -30,7 +32,7 @@ Paired reads have the same filename and then and underscore indicating which pai
 SRR4342129_2 are paired reads. 
 
 - **How is the quality of your data?** \
-
+Check "Results:FastQC" section below.
 
 - **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?** \
 We only find issues in the RNA data, since it's not trimmed, and this might be because it contains adaptors at the end of the sequence, which would be confirmed with the fastqc graph, since the quality decreases considerable towards the end of the sequence. 
@@ -57,7 +59,7 @@ Trimmomatic is a fast, multithreaded command line tool that can be used to trim 
 The first time that Trimmomatic was run, 864.184 reads were discarded, but because this is 2/3 of our total RNA reads, it was decided to rerun Trimmomatic using loser parameters, so we wouldn't end up with so many discarded reads. 
 
 - **How can this affect your future analyses and results?** \
-Because the data is of better quality, it is expected to get more accurate results in the end. Even if we lose some information along the way.
+Because the data is of better quality, it is expected to get more accurate results in the end. Even if we lose some information along the way, it will decrease the number of reads but will improve the degree of mappable reads.
 
 - **How is the quality of your data after trimming?** \
 All the sequences have a quality score higher than 30. Which is an improvement from the original results.
@@ -67,7 +69,7 @@ LEADING: cut bases off the start of a read, if below a threshold quality. \
 TRAILING: cut bases off the end of a read, if below a threshold quality. \
 SLIDING WINDOW: perform a sliding window trimming, cutting once the average quality within the window falls below threshold.
 
-#### Results: FASTQC
+#### Results: FastQC
 
 * **RNA trimmed**: Per base sequence quality \
 After trimming the RNA reads and repeating the FASTQC on the trimmed reads, they seem to have improved their quality, now all of them have quality scores higher than 30. 
@@ -86,22 +88,21 @@ An assembler especially designed for large and complex metagenomics NGS reads. [
 In the article they utilized all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
 
 - **What is the difference between a ‘contig’ and a ‘unitig’?** \
-Contig: There are segments of DNA overlapped and together they represent a DNA region. They are important because they give the opportunity of studying a complete genome especially if specific genes want to be analyzed. Unitigs: They are special kind of contigs and they are fully consistent with all the data: reads, overlaps and mate constraints.
+Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs . While unitigs are a type of contig consistent with all the data: reads, overlaps and mate constraints. 
 
 - **What is the difference between a ‘contig’ and a ‘scaffold’?** \
-Scaffolds are single sequences integrated for one or more contigs but it is ordered and oriented with distances assigned to the gaps between the contigs.
+A scaffold is an ordered and oriented set of one or more contigs with distances assigned to the gaps between contigs. Each gap distance is computed from mate pairs that are anchored in neighbor contigs and span the gap.
 
 - **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?** \
-
+A k-mer is a subsequence of length k contained inside a biological sequence. The structure of an assembly is highly based on the k-mer size. **Small k-mers** produce short contigs with lots of connections and **large k-mers** result in longer contigs with fewer connections. For this reason, the ideal k-mer size depends on the sequence length (in this case 50-101 pb), a good k-mer size for a sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the assembly multiple times with different k-mers, in this case we used k-min 65, and k-max 105.
 
 - **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?** \
 I guess is the same thing as we did manually doing first FASTQC and then improving the reads with Trimmomatic. 
 
 - **How different do different assemblers perform for the same data?** \
-
+LOOK THIS UP!!
 
 - **Can you see any other letter appart from AGTC in your assembly? If so, what are those**? \
-
 
 
 ---------
