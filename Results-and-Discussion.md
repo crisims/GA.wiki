@@ -2,8 +2,8 @@ This page will keep track of the analyses done, the results obtained and an inte
 
 ---------
 
-Analyses done so far:
-- Reads preprocessing: quality control & trimming -> FASTQC/Trimmomatic
+Analyses done so far (in the following order):
+- Reads preprocessing: quality control & trimming -> FastQC/Trimmomatic
 - Metagenome assembly -> Megahit
 - Metagenome evaluation -> MetaQuast
 - Binning --> Metabat
@@ -12,58 +12,61 @@ Analyses done so far:
 
 ## 1. Reads preprocessing
 
-#### 1.1 Quality Control: FASTQC
+#### 1.1 Quality Control: FastQC
 
-FASTQC will evaluate the quality of our starting data, before we perform any other analysis. So, we can have
-an idea of what our reads look like and, if necessary, we could trim low quality parts. FASTQC takes as input fastqc files and outputs a report with graphic representations of the reads. [Script](https://github.com/crisims/GA/blob/master/commands/1_fastqc.sh)
+FastQC will evaluate the quality of our starting data, before we perform any other analysis. So, we can have
+an idea of what our reads look like and, if necessary, we could trim low quality parts. FastQC takes as input fastqc files and outputs a report with graphic representations of the reads. [Script](https://github.com/crisims/GA/blob/master/commands/1_fastqc.sh)
 
 - **What is the structure of a FASTQ file?** \
 It's constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score. Example:\
 	@SRR039902.sra.1 \
 	GATAAGTGGCAAATATAACTATCGTATGCCGTCT \
 	+SRR039902.sra.1 \
-	IIIIIIIIIIIIIIIIIIIIIIIII3I0I<I4II 
+	IIIIIIIIIIIIIIIIIIIIIIIII3I0I<I4II \
+If the data is paired, a second file is created with the reverse reads, containing the same headers in the same order. 
 
 - **How is the quality of the data stored in the FASTQ files? How are paired reads identified?** \
 Paired reads have the same filename and then and underscore indicating which pair. For example, SRR4342129_1 and 
 SRR4342129_2 are paired reads. 
 
-- How is the quality of your data?
+- **How is the quality of your data?** \
 
 
 - **What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?** \
 We only find issues in the RNA data, since it's not trimmed, and this might be because it contains adaptors at the end of the sequence, which would be confirmed with the fastqc graph, since the quality decreases considerable towards the end of the sequence. 
 
 --------
-#### Results: FASTQC
+#### Results: FastQC
 
-* **DNA trimmed**: Per base sequence quality \
-All the reads seem to have a good quality, having all of them a quality score higher than 30.
-\ 
+In this section we will be looking at the "Per base sequence quality" since, according the the fastQC manual it allows you to see if a subset of your sequences have universally low quality values
+* **DNA trimmed**:  \
+All the reads seem to have a good quality, having all of them a quality score higher than 30.\ 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_dna_trimmed.png)
 
-* **RNA untrimmed**: Per base sequence quality \
-The RNA reads on the other hand, some of them have quite low scores, reaching quality scores of 16. So in this case it looks advisable to trim the data. 
+* **RNA untrimmed**: \
+The RNA reads on the other hand, some of them have quite low scores, reaching quality scores of 16. This might be due to overlapping of read clusters during the Illumina sequencing. So in this case it looks advisable to trim the data to try and improve its quality. 
 \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_rna_untrimmed.png)
 
 ------------
 #### 1.2 Trimming: Trimmomatic
 
-Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can pose a real problem depending on the library preparation and downstream application. [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
+Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it's better to remove them. Our data is paired-end Illumina reads, so we will be using the pair-end mode Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired).  [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
 
 - **How many reads have been discarded after trimming?** \
+The first time that Trimmomatic was run, 864.184 reads were discarded, but because this is 2/3 of our total RNA reads, it was decided to rerun Trimmomatic using loser parameters, so we wouldn't end up with so many discarded reads. 
 
 - **How can this affect your future analyses and results?** \
+Because the data is of better quality, it is expected to get more accurate results in the end. Even if we lose some information along the way.
 
 - **How is the quality of your data after trimming?** \
 All the sequences have a quality score higher than 30. Which is an improvement from the original results.
 
 - **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  \
-- LEADING: Cut bases off the start of a read, if below a threshold quality
-- TRAILING: Cut bases off the end of a read, if below a threshold quality
-- SLIDING WINDOW: Perform a sliding window trimming, cutting once the average quality within the window falls below. threshold.
-\
+LEADING: cut bases off the start of a read, if below a threshold quality. \
+TRAILING: cut bases off the end of a read, if below a threshold quality. \
+SLIDING WINDOW: perform a sliding window trimming, cutting once the average quality within the window falls below threshold.
+
 #### Results: FASTQC
 
 * **RNA trimmed**: Per base sequence quality \
