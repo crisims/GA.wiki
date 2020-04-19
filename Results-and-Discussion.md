@@ -42,7 +42,7 @@ We only find issues in the RNA data, since it's not trimmed, and this might be b
 
 In this section we will be looking at the "Per base sequence quality" since, according the the fastQC manual it allows you to see if a subset of your sequences have universally low quality values
 * **DNA trimmed**:  \
-All the reads seem to have a good quality, having all of them a quality score higher than 30.\ 
+All the reads seem to have a good quality, having all of them a quality score higher than 30.
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_dna_trimmed.png)
 
 * **RNA untrimmed**: \
@@ -103,7 +103,7 @@ I guess is the same thing as we did manually doing first FASTQC and then improvi
 LOOK THIS UP!!
 
 - **Can you see any other letter appart from AGTC in your assembly? If so, what are those**? \
-
+I couldn't see any different characters than AGTC in my data, but if there were different characters does would represent an "ambiguous nucleotide", a gap or just "N" for any base. 
 
 ---------
 
@@ -117,13 +117,15 @@ Evaluates how good a newly generated genome assembly is. It can work both with a
 N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly, N90 is the same concept but for the cover of the 90% of the assembly.
 
 - **How does your assembly compare with the reference assembly? What can have caused the differences?** \
-
+Our starting data is different, since we only have a small portion of what they used. 
 
 - **Why do you think your assembly is better/worse than the public one?** \
- 
+ !!!!!!!
 
-- **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.Is this expected? Does that mean your assembly is bad? Why?** \
+- **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?** \
+Metaquast uses a predefined number of databases, so it is possible that the reference genomes the tool used were not a good match for our assembly. This is to be expected since our samples contained uncultivated bacteria, meaning that possible genomes in our samples may not yet be available in public databases.
 
+---------
 
 #### Results:
 
@@ -136,10 +138,14 @@ N50: It is the amount of all contigs from this length to greater that can cover 
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency.
 
 - **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?** \
+!!!!!!!!!
 
 - **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins.** \
+!!!!!!!
 
 - **Do the numbers add up? Is this expected? What does it mean?**
+!!!!!!
+-------------
 
 #### Results:
 
