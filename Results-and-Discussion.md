@@ -129,6 +129,14 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 
 #### Results:
 
+Contigs sizes:\
+
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_Contigs_stats.png)
+
+Contigs that map back to the reference genomes
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_contigs and reference genomes.png)
+
+
 ------
 
 ## 3 Binning
