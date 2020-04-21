@@ -134,7 +134,7 @@ Contigs sizes:\
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_Contigs_stats.png)
 
 Contigs that map back to the reference genomes
-![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_contigs and reference genomes.png)
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_contigs_and_reference_genomes.png)
 
 
 ------
