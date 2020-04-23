@@ -22,3 +22,10 @@ Started trying to do analysis and loading modules. Softwares done:
 - Started the "Results and Discussion" page to explain as I do them all the softwares run, and the outputs obtained.
 - Started writing batch job for MetaQUAST.
 - Submitted the batch job for Metaquast and finished running without problem
+
+### 23/04
+- Updated the "Results and Discussion wiki"
+- Modified the output contigs from 2_megahit, and concatenated both contig files from both pairs of DNA.
+- Wrote batch job for MetaBat and submitted it.
+
+
