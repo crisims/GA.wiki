@@ -27,5 +27,6 @@ Started trying to do analysis and loading modules. Softwares done:
 - Updated the "Results and Discussion wiki"
 - Modified the output contigs from 2_megahit, and concatenated both contig files from both pairs of DNA.
 - Wrote batch job for MetaBat and submitted it.
+- Wrote batch job for CheckM and submitted it
 
 
