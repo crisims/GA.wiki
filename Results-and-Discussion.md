@@ -129,11 +129,12 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 
 #### Results:
 
-Contigs sizes:\
+**Contigs sizes:**
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_Contigs_stats.png)
 
-Contigs that map back to the reference genomes
+**Contigs that map back to the reference genomes:**
+
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_contigs_and_reference_genomes.png)
 
 
@@ -143,7 +144,7 @@ Contigs that map back to the reference genomes
 
 #### Metabat
 
-After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency.
+After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency. [Script](https://github.com/crisims/GA/blob/master/commands/3_metabat.sh)
 
 - **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?** \
 !!!!!!!!!
