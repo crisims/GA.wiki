@@ -184,6 +184,40 @@ CheckM provides a set of tools for assessing the quality of genomes that is very
 
 ---------
 
+## 5 Functional Annotation
+
+#### Prokka
+
+Prokka is a software pipeline that combines different tools for the annotation of prokaryotic genomes. It combines both structural and functional annotation by predicting and identifying genetic elements encoded in the genome. [Script](https://github.com/crisims/GA/blob/master/commands/5_prokka.sh)
+
+
+- **What types of features are detected by the software? Which ones are more reliable a priori?** \
+
+
+- **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** \
+
+
+- **Why is it more difficult to do the functional annotation in eukaryotic genomes?** \
+
+
+- **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?** \
+
+- **How can you evaluate the quality of the obtained functional annotation?** \
+
+
+- **How comparable are the results obtained from two different structural annotation softwares?** \
+
+
+-----
+
+#### Results:
+
+
+
+-------
+
+
+
 
 
 
