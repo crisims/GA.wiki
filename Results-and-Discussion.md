@@ -6,9 +6,9 @@ Analyses done so far (in the following order):
 - Reads preprocessing: quality control & trimming -> FastQC/Trimmomatic
 - Metagenome assembly -> Megahit
 - Metagenome evaluation -> MetaQuast
-- Binning --> Metabat
+- Binning -> Metabat
 - Binning evaluation -> CheckM
-- Annotation
+- Annotation -> Prokka
 
 ---------
 
@@ -146,17 +146,18 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 
 #### Metabat
 
-After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency. [Script](https://github.com/crisims/GA/blob/master/commands/3_metabat.sh)
+After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency. Metabat formed 25 bins. [Script](https://github.com/crisims/GA/blob/master/commands/3_metabat.sh)
 
 - **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?** \
-!!!!!!!!!
+Contig coverage tells you how many reads on average were available for each base in a contig. If many reads were available to validate the nucleotide sequence in a contig, that means coverage is high. It can give you a good estimation of how much you can trust your contigs and therefore your assembly.
+
+Tetranucleotide frequency shows how often a certain order of four bases appears in a genome (e.g. AATG, GCGC). The deviance from the expected frequency of those small DNA fragments is often similar in closely related species and offers therefore a way to compare genomes without aligning them
 
 - **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
-!!!!!!
--------------
+Result_pair1 -> 159944 contigs
+Result_pair2 -> 160003 contigs
 
-#### Results:
-
+The number of contigs in the bins is a lot lower than the total number in the assembly. This is due to the filters used while running MetaBat. Many contigs were excluded mainly because of a set minimum length of 2500 bp.
 
 ------------
 
@@ -180,6 +181,8 @@ CheckM provides a set of tools for assessing the quality of genomes that is very
 ---------
 
 #### Results:
+
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_checkm.png)
 
 
 ---------
@@ -216,6 +219,11 @@ Prokka is a software pipeline that combines different tools for the annotation o
 
 -------
 
+
+-----------
+
+
+### REFERENCES
 
 
 
