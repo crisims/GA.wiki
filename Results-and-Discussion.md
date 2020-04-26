@@ -116,7 +116,7 @@ I couldn't see any different characters than AGTC in my data, but if there were 
 Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies. [Script](https://github.com/crisims/GA/blob/master/commands/2.5_metaq.sh)
 
 - **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** \
-N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly, N90 is the same concept but for the cover of the 90% of the assembly.
+N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly.\ N90: is the same concept but for the cover of the 90% of the assembly.
 
 - **How does your assembly compare with the reference assembly? What can have caused the differences?** \
 Our starting data is different, since we only have a small portion of what they used. 
