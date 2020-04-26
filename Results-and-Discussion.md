@@ -149,13 +149,16 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency. Metabat formed 25 bins. [Script](https://github.com/crisims/GA/blob/master/commands/3_metabat.sh)
 
 - **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?** \
-Contig coverage tells you how many reads on average were available for each base in a contig. If many reads were available to validate the nucleotide sequence in a contig, that means coverage is high. It can give you a good estimation of how much you can trust your contigs and therefore your assembly.
+**Contig coverage** tells you how many reads on average were available for each base in a contig. If many reads were available to validate the nucleotide sequence in a contig, that means coverage is high. It can give you a good estimation of how much you can trust your contigs and therefore your assembly. \
+**Tetranucleotide frequency** shows how often a certain order of four bases appears in a genome (e.g. AATG, GCGC). The deviance from the expected frequency of those small DNA fragments is often similar in closely related species and offers therefore a way to compare genomes without aligning them
 
-Tetranucleotide frequency shows how often a certain order of four bases appears in a genome (e.g. AATG, GCGC). The deviance from the expected frequency of those small DNA fragments is often similar in closely related species and offers therefore a way to compare genomes without aligning them
+- **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?** \
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_megahit.png) 
 
-- **Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins. Do the numbers add up? Is this expected? What does it mean?**
-Result_pair1 -> 159944 contigs
-Result_pair2 -> 160003 contigs
+| Sample | Contigs (Megahit) | Contigs (MetaBat) |
+|--------|-------------------|-------------------|
+| Result_pair1 SRR4342129 | 159944 | Total  |
+| Result_pair2 SRR4342133 | 160003 |  10584  |
 
 The number of contigs in the bins is a lot lower than the total number in the assembly. This is due to the filters used while running MetaBat. Many contigs were excluded mainly because of a set minimum length of 2500 bp.
 
@@ -168,15 +171,17 @@ The number of contigs in the bins is a lot lower than the total number in the as
 CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID. [Script](https://github.com/crisims/GA/blob/master/commands/4_checkm.sh)
 
 - **How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?** \
-
+CheckM estimates the **genome completeness** looking at the number of marker sets, keeping in mind that only a portion a the marker set might be identified. **Genome contamination** is estimated from the number of multicopy marker genes identified in each marker set.\
+These values might not reflect the reality since we are only using a limited set of genomes and marker genes to evaluate the bins and taking into account that some of the species haven't been sequenced previously.
 
 - **What is the difference between the estimates of “contamination” and “heterogeneity”?** \
-
+Heterogeneity is used to show how phylogenetically different the contamination samples are and it is calculated with only the multicopy marker genes that are above an amino acid threshold. Those marker pairs with very similar sequences we would assume that they come from very closely related organisms.
 
 - **How precise are the taxonomic ID’s you initially got?** \
-
+Except the root all of them contain at least the kingdom, some of them the class (Gammaproteobacteria, Actinobacteria).
 
 - **Is it useful to have a rough ID of your assembled genome? Why?** \
+Because we are working with metagenomes having a rough ID can be quite helpful to get to know the species composition. Even if we don't reach the species category information about the family is still valuable. Also, we will obtain more information when we compare our findings with the phylogenetic placement when we do Phylophlan.
 
 ---------
 
