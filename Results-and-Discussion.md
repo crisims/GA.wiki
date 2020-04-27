@@ -200,6 +200,7 @@ Prokka is a software pipeline that combines different tools for the annotation o
 
 
 - **What types of features are detected by the software? Which ones are more reliable a priori?** \
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Result_prokka.png)
 
 
 - **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** \
@@ -209,6 +210,8 @@ Prokka is a software pipeline that combines different tools for the annotation o
 
 
 - **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?** \
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_prokka_hyproteins.png)
+
 
 - **How can you evaluate the quality of the obtained functional annotation?** \
 
