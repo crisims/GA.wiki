@@ -207,25 +207,27 @@ Prokka is a software pipeline that combines different tools for the annotation o
 
 
 - **Why is it more difficult to do the functional annotation in eukaryotic genomes?** \
-
+Eukaryotic genomes, as opposed to prokaryotic, contain introns and exons, and a lot of repetitive sequences. These characteristics mean that for the eukaryotes we need to work to find the ORF, and since they go through alternative splicing you cannot predict the number of proteins based on the number of exons. Also, eukaryotes have variability in their upstream genomes. All of these make the annotation process a little more complicated. 
 
 - **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?** \
+A gene is assigned the "hypothetical protein" tag when the software is not able to find a match for the gene function while comparing the gene sequence with other sequences of known function stored in the database. To solve this problem, you could try another annotation software or blast the "hypothetical protein" to other databases. \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_prokka_hyproteins.png)
 
-
 - **How can you evaluate the quality of the obtained functional annotation?** \
-
+You could always try another annotation software to see if the results are somewhat similar and therefore if they can be trusted. Also, the e-value should be kept in mind to evaluate how significant are the results, the lower the e-value the more significant the results is. 
 
 - **How comparable are the results obtained from two different structural annotation softwares?** \
+In our case, since we are working with a metagenome that has no reference genome, it would be complicated to compare the two softwares. Nevertheless, the comparison for other type of data is possible if the reference genome is annotated, and to do the comparison we would look at the number of tRNA or the matching start and end of CDSs, for example. 
 
+-------------
 
------
+## 6 Basic phylogenetic placement of bins (Taxonomic ID).
+#### Phylophlan
+Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses.
 
-#### Results:
+- **How precise are the taxonomic ID’s you got? How could you improve them?** \
 
-
-
--------
+- **What are the implications of erroneous IDs to the analyses?** \
 
 
 -----------
