@@ -27,6 +27,18 @@ Started trying to do analysis and loading modules. Softwares done:
 - Updated the "Results and Discussion wiki"
 - Modified the output contigs from 2_megahit, and concatenated both contig files from both pairs of DNA.
 - Wrote batch job for MetaBat and submitted it.
-- Wrote batch job for CheckM and submitted it
+- MetaBat finished running and I took a look at the results and updated the wiki with those. 
+- Wrote batch job for CheckM and submitted it.
+
+### 24/04
+- CheckM finished running and updated the wiki with information about the output from CheckM
+- Wrote batch job for Prokka and submitted it.
+- Prokka finished running and I did a couple of Excel tables with the results and answered the questions on the wiki.
+
+### 28/04
+- Started writing batch jobs for Phylophlan and BWA. 
+
+### 29/04
+-
 
 
