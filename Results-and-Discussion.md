@@ -9,6 +9,8 @@ Analyses done so far (in the following order):
 - Binning -> Metabat
 - Binning evaluation -> CheckM
 - Annotation -> Prokka
+- Basic phylogenetic placement of bins (Taxonomic ID) -> Phylophlan
+- Mapping -> BWA
 
 ---------
 
@@ -221,7 +223,7 @@ In our case, since we are working with a metagenome that has no reference genome
 
 -------------
 
-## 6 Basic phylogenetic placement of bins (Taxonomic ID).
+##  Basic phylogenetic placement of bins (Taxonomic ID).
 #### Phylophlan
 Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses.
 
@@ -232,6 +234,24 @@ Is a computational pipeline for reconstructing highly accurate and resolved phyl
 
 -----------
 
+##  Mapping
+#### BWA
+BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes.
+
+- **What percentage of your reads map back to your contigs? Why do you think that is?** \
+
+- **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
+
+- **What percentage of reads map to genes?** \
+
+- **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?** \
+
+- **What do you interpret from your read coverage differences across the genome?** \
+
+- **Do you see big differences between replicates?** \
+
+
+----------
 
 ### REFERENCES
 
