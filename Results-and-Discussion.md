@@ -225,7 +225,8 @@ In our case, since we are working with a metagenome that has no reference genome
 
 ##  Basic phylogenetic placement of bins (Taxonomic ID).
 #### Phylophlan
-Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses.
+Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses. [Script](https://github.com/crisims/GA/blob/master/commands/6_phylophlan.sh)
+
 
 - **How precise are the taxonomic ID’s you got? How could you improve them?** \
 
@@ -250,6 +251,18 @@ BWA is a package for mapping low-divergent sequences against a reference genome,
 - **What do you interpret from your read coverage differences across the genome?** \
 
 - **Do you see big differences between replicates?** \
+
+-----------
+
+##  Read Counting
+#### HTSeq
+After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contigs, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis.[Script](https://github.com/crisims/GA/blob/master/commands/8_htseq.sh)
+
+
+
+- **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
+
+- **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?** \
 
 
 ----------
