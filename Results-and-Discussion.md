@@ -234,9 +234,10 @@ Is a computational pipeline for reconstructing highly accurate and resolved phyl
 
 -----------
 
-##  Mapping
-#### BWA
-BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes.
+##  Mapping + Post-mapping analyses
+#### BWA/SAMtools
+BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes. [Script Pair 37](https://github.com/crisims/GA/blob/master/commands/7_bwa_37_rna.sh)
+[Script Pair 39](https://github.com/crisims/GA/blob/master/commands/7_bwa_39_rna.sh)
 
 - **What percentage of your reads map back to your contigs? Why do you think that is?** \
 
