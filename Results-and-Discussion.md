@@ -2,7 +2,7 @@ This page will keep track of the analyses done, the results obtained and an inte
 
 ---------
 
-Analyses done so far (in the following order):
+Analyses done (in the following order):
 - Reads preprocessing: quality control & trimming -> FastQC/Trimmomatic
 - Metagenome assembly -> Megahit
 - Metagenome evaluation -> MetaQuast
@@ -230,20 +230,23 @@ In our case, since we are working with a metagenome that has no reference genome
 #### BWA/SAMtools: [Script Pair 37](https://github.com/crisims/GA/blob/master/commands/6_bwa_37_rna.sh)[Script Pair 39](https://github.com/crisims/GA/blob/master/commands/6_bwa_39_rna.sh)
 BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes. 
 
+The algorithm that we used was BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate. The BWA-MEM algorithm performs local alignment. It may produce multiple primary alignments for different part of a query sequence. This is a crucial feature for long sequences. However, some tools such as Picard’s markDuplicates does not work with split alignments
+
 - **What percentage of your reads map back to your contigs? Why do you think that is?** \
+
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
 
-In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. I believe for both projects
-As the protein biosynthesis processes in eukaryotes are more complex, more issues in RNA mapping are expected for eukaryotic genomes/transcriptomes. In eukaryotes the problem of introns in the genome that are missing in the mature mRNA can prevent correct mapping of the RNA. For both projects sequencing errors in either the DNA or RNA could be an issue.
-
-
+In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. I believe for both projects sequencing errors in RNA or DNA could be an issue.
 
 - **What percentage of reads map to genes?** \
 
+
 - **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?** \
 
+
 - **What do you interpret from your read coverage differences across the genome?** \
+
 
 - **Do you see big differences between replicates?** \
 
@@ -264,6 +267,8 @@ This analysis was only done on the bins that had a contamination level higher th
 ## 8. Basic phylogenetic placement of bins (Taxonomic ID).
 #### Phylophlan: [Script](https://github.com/crisims/GA/blob/master/commands/8_phylophlan.sh)
 Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses.
+
+This analysis was only done on the bins that had a contamination level higher than 11%.
 
 
 - **How precise are the taxonomic ID’s you got? How could you improve them?** \
