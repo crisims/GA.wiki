@@ -2,7 +2,7 @@ This page will keep track of the analyses done, the results obtained and an inte
 
 ---------
 
-Analyses done (in the following order):
+Basic analyses done (in the following order):
 - Reads preprocessing: quality control & trimming -> FastQC/Trimmomatic
 - Metagenome assembly -> Megahit
 - Metagenome evaluation -> MetaQuast
@@ -11,7 +11,9 @@ Analyses done (in the following order):
 - Annotation -> Prokka
 - Mapping -> BWA
 - Read counting -> HTSeq
-- Basic phylogenetic placement of bins (Taxonomic ID) -> Phylophlan
+- Phylogenetic placement -> Phylophlan
+
+Extra analyses:
 
 ---------
 
@@ -227,7 +229,7 @@ In our case, since we are working with a metagenome that has no reference genome
 -----------
 
 ## 6. Mapping + Post-mapping analyses
-#### BWA/SAMtools: [Script Pair 37](https://github.com/crisims/GA/blob/master/commands/6_bwa_37_rna.sh)[Script Pair 39](https://github.com/crisims/GA/blob/master/commands/6_bwa_39_rna.sh)
+#### BWA/SAMtools: [Script Pair 37](https://github.com/crisims/GA/blob/master/commands/6_bwa_37_rna.sh)[ Script Pair 39](https://github.com/crisims/GA/blob/master/commands/6_bwa_39_rna.sh)
 BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes. 
 
 The algorithm that we used was BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate. The BWA-MEM algorithm performs local alignment. It may produce multiple primary alignments for different part of a query sequence. This is a crucial feature for long sequences. However, some tools such as Picard’s markDuplicates does not work with split alignments
@@ -236,7 +238,6 @@ The algorithm that we used was BWA-MEM, which is the latest, is generally recomm
 
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
-
 In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. I believe for both projects sequencing errors in RNA or DNA could be an issue.
 
 - **What percentage of reads map to genes?** \
@@ -264,17 +265,21 @@ This analysis was only done on the bins that had a contamination level higher th
 
 -------------
 
-## 8. Basic phylogenetic placement of bins (Taxonomic ID).
+## 8. Phylogenetic placement
 #### Phylophlan: [Script](https://github.com/crisims/GA/blob/master/commands/8_phylophlan.sh)
 Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses.
 
 This analysis was only done on the bins that had a contamination level higher than 11%.
 
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
+
 
 - **How precise are the taxonomic ID’s you got? How could you improve them?** \
+You could improve it: Several databases exist that are especially used for the assignment of taxonomic IDs. A percentage of assigned IDs will be faulty and disagree with each other. Using several databases for the same dataset could be used to get a consensus on taxonomic IDs and therefore make the result more trustworthy
+
 
 - **What are the implications of erroneous IDs to the analyses?** \
-
+The assignment to a wrong taxon during phylogenetic placement could increase or decrease the predicted abundance of a species in further analysis of the DNA samples making assumptions of the composition of microbes possibly wrong. This could then lead to the wrong conclusion. As an example for this paper, it could mean that microbes are "found" in the dead zone which would not actually be able to survive there.
 
 ----------
 
