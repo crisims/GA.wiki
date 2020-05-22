@@ -21,9 +21,14 @@ Extra analyses:
 
 #### 1.1 Quality Control: FastQC [Script](https://github.com/crisims/GA/blob/master/commands/1_fastqc.sh)
 
-
 FastQC will evaluate the quality of our starting data, before we perform any other analysis. So, we can have
-an idea of what our reads look like and, if necessary, we could trim low quality parts. FastQC takes as input fastqc files and outputs a report with graphic representations of the reads. 
+an idea of what our reads look like and, if necessary, we could trim low quality parts. FastQC takes as input fastqc files and outputs a report with graphic representations of the reads [1]. The parameters used were:
+- -f fastqc: format.
+- -t 2: number of threads. 
+- -o /path: path for the output data.
+
+------
+#### Questions
 
 - **What is the structure of a FASTQ file?** \
 It is constituted by 4 lines each of them representing the sequence identifier, the sequence, the quality score identifier line and the quality score for the sequence (in ASCII characters). Example:\
@@ -61,7 +66,17 @@ The RNA reads on the other hand, some of them have quite low scores, reaching qu
 ------------
 #### 1.2 Trimming: Trimmomatic [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
 
-Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it is better to remove them. Our data is paired-end Illumina reads, so we will be using the pair-end mode Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired). 
+Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it is better to remove them. Our data is paired-end Illumina reads, so we will be using the pair-end mode Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired) [2]. The parameters used were:
+- PE: paired end mode.
+- phred33 
+- ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10
+- LEADING:3
+- TRAILING:3
+- SLIDINGWINDOW:4:30
+- MINLEN:50
+
+----
+#### Questions:
 
 - **How many reads have been discarded after trimming?** \
 The first time that Trimmomatic was run, 864.184 reads were discarded, but because this is 2/3 of our total RNA reads, it was decided to rerun Trimmomatic using loser parameters, so we wouldn't end up with so many discarded reads. 
@@ -90,7 +105,14 @@ After trimming the RNA reads and repeating the FASTQC on the trimmed reads, they
 
 #### Megahit: [Script](https://github.com/crisims/GA/blob/master/commands/2_megahit1.sh)
 
-An assembler especially designed for large and complex metagenomics NGS reads. 
+An assembler especially designed for large and complex metagenomics NGS reads [3]. For this software we input fastaq files and get as output fasta files. Parameters used:
+--kmin-1pass
+--k-min 65
+--k-max 105
+--k-step 10
+
+-------
+#### Questions:
 
 - **How many contigs do you expect? How many do you obtain?** \
 In the article they utilized all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
@@ -119,7 +141,11 @@ I couldn't see any different characters than AGTC in my data, but if there were 
 
 #### MetaQuast: [Script](https://github.com/crisims/GA/blob/master/commands/2.5_metaq.sh)
 
-Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies. 
+Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies [4]. For this software we input fasta files and get as output fasta files as well. 
+
+
+--------
+#### Questions:
 
 - **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** \
 N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly.\ N90: is the same concept but for the cover of the 90% of the assembly.
@@ -152,7 +178,10 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 
 #### Metabat: [Script](https://github.com/crisims/GA/blob/master/commands/3_metabat.sh)
 
-After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency. Metabat formed 25 bins.
+After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency [5]. For this software we give as input fasta files and the output that we get are fasta files as well. Metabat formed 25 bins.
+
+-------
+#### Questions:
 
 - **Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?** \
 **Contig coverage** tells you how many reads on average were available for each base in a contig. If many reads were available to validate the nucleotide sequence in a contig, that means coverage is high. It can give you a good estimation of how much you can trust your contigs and therefore your assembly. \
@@ -174,7 +203,12 @@ The number of contigs in the bins is a lot lower than the total number in the as
 
 #### CheckM: [Script](https://github.com/crisims/GA/blob/master/commands/4_checkm.sh)
 
-CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID.
+CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID [6]. This software takes as input fasta files and as output we get report files. The parameters used were:
+-x fa: specifies format. 
+--reduced_tree
+
+---------
+#### Questions:
 
 - **How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?** \
 CheckM estimates the **genome completeness** looking at the number of marker sets, keeping in mind that only a portion a the marker set might be identified. **Genome contamination** is estimated from the number of multicopy marker genes identified in each marker set.\
@@ -203,8 +237,12 @@ We can see that the only bins that had a contamination higher than 11% were the 
 
 #### Prokka: [Script](https://github.com/crisims/GA/blob/master/commands/5_prokka.sh)
 
-Prokka is a software pipeline that combines different tools for the annotation of prokaryotic genomes. It combines both structural and functional annotation by predicting and identifying genetic elements encoded in the genome.
+Prokka is a software pipeline that combines different tools for the annotation of prokaryotic genomes. It combines both structural and functional annotation by predicting and identifying genetic elements encoded in the genome [7]. This software takes as input fasta files and returns, among others gff files. The parameters used were:
+--kingdom: the default setting is bacteria, but in same cases it was specified to be archaea.
+--prefix: file name output.
 
+-----------
+#### Questions:
 
 - **What types of features are detected by the software? Which ones are more reliable a priori?** \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Result_prokka.png)
@@ -230,9 +268,16 @@ In our case, since we are working with a metagenome that has no reference genome
 
 ## 6. Mapping + Post-mapping analyses
 #### BWA/SAMtools: [Script Pair 37](https://github.com/crisims/GA/blob/master/commands/6_bwa_37_rna.sh)[ Script Pair 39](https://github.com/crisims/GA/blob/master/commands/6_bwa_39_rna.sh)
-BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes. 
+BWA is a package for mapping low-divergent sequences against a reference genome, as long as they do not contain an exon-intron structure. It will be extensively used across these labs to map reads against assembled genomes with different purposes [8]. 
 
-The algorithm that we used was BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate. The BWA-MEM algorithm performs local alignment. It may produce multiple primary alignments for different part of a query sequence. This is a crucial feature for long sequences. However, some tools such as Picard’s markDuplicates does not work with split alignments
+The algorithm that we used was BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate. The BWA-MEM algorithm performs local alignment. It may produce multiple primary alignments for different part of a query sequence. This is a crucial feature for long sequences. However, some tools such as Picard’s markDuplicates does not work with split alignments [8]. 
+
+Samtools is a set of utilities that manipulate alignments in the BAM format. It imports from and exports to the SAM (Sequence Alignment/Map) format, does sorting, merging and indexing, and allows to retrieve reads in any regions swiftly [9]. Parameters used:
+- samtools view
+- samtools sort
+
+--------
+#### Questions:
 
 - **What percentage of your reads map back to your contigs? Why do you think that is?** \
 
@@ -255,10 +300,22 @@ In eukaryotes the alternative splicing is going to get rid of the introns, which
 
 ## 7. Read Counting
 #### HTSeq: [Script](https://github.com/crisims/GA/blob/master/commands/7_htseq.sh)
-After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contigs, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis.
+After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contigs, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis [10].
 
 This analysis was only done on the bins that had a contamination level higher than 11%.
 
+Parameters used:
+- -f bam: format of the input. In our case BAM.
+- -r pos: the alignment has been sorted by alignment position.
+- -t CDS: feature type, which is CDS in the GFF-file (coding sequence).
+- -i ID:  GFF-attribute which will be used as feature ID.
+- -s no: whether the data is from a strand-specific assay. The default is yes, so we change it to no. 
+
+Additionally, the sorted BAM-file as well as the GFF-file from the annotation were given as inputs. As Htseq will complain about nucleotide sequences being present in the GFF-file, those were removed simultaneously when running Htseq. Htseq was run twice for each bin, as one bin has t
+
+
+---------
+#### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
 
 - **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?** \
@@ -267,12 +324,16 @@ This analysis was only done on the bins that had a contamination level higher th
 
 ## 8. Phylogenetic placement
 #### Phylophlan: [Script](https://github.com/crisims/GA/blob/master/commands/8_phylophlan.sh)
-Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses.
+Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses [11]. For this software the input is a genome file + fasta files, the output is a Newick Tree and a PhyloXML file. The parameters used were:
+-t: taxonomic predictions.
+--nproc: number of cores.
 
 This analysis was only done on the bins that had a contamination level higher than 11%.
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
 
+-------
+#### Questions: 
 
 - **How precise are the taxonomic ID’s you got? How could you improve them?** \
 You could improve it: Several databases exist that are especially used for the assignment of taxonomic IDs. A percentage of assigned IDs will be faulty and disagree with each other. Using several databases for the same dataset could be used to get a consensus on taxonomic IDs and therefore make the result more trustworthy
@@ -284,6 +345,25 @@ The assignment to a wrong taxon during phylogenetic placement could increase or 
 ----------
 
 ### REFERENCES
+
+1. Babraham Bioinformatics - FastQC A Quality Control tool for High Throughput Sequence Data. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/.
+2. USADELLAB.org - Trimmomatic: A flexible read trimming tool for Illumina NGS data. http://www.usadellab.org/cms/?page=trimmomatic.
+3. MEGAHIT - Metagenomics. http://www.metagenomics.wiki/tools/assembly/megahit.
+4. Mikheenko, A., Saveliev, V. & Gurevich, A. MetaQUAST: evaluation of metagenome assemblies. Bioinformatics 32, 1088–1090 (2016).
+5. berkeleylab / MetaBAT / wiki / Home — Bitbucket. https://bitbucket.org/berkeleylab/metabat/wiki/Home.
+6. Ecogenomics/CheckM. GitHub https://github.com/Ecogenomics/CheckM.
+7. Seemann, Torsten. Tseemann/Prokka. 2014. 2020. GitHub, https://github.com/tseemann/prokka.
+8. Bwa. http://bio-bwa.sourceforge.net/bwa.shtml. Accessed 22 May 2020.
+9. Samtools(1) Manual Page. https://pd3.github.io/www.htslib.org/doc/samtools-1.7.html. Accessed 22 May 2020.
+10. Anders, Simon, et al. HTSeq - A Python Framework to Work with High-Throughput Sequencing Data. preprint, Bioinformatics, 20 Feb. 2014. DOI.org (Crossref), doi:10.1101/002824.
+11. Biobakery / Biobakery / Wiki / Phylophlan — Bitbucket. https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes. Accessed 22 May 2020.
+
+
+
+
+
+
+
 
 
 
