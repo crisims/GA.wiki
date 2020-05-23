@@ -328,7 +328,7 @@ Is a computational pipeline for reconstructing highly accurate and resolved phyl
 -t: taxonomic predictions.
 --nproc: number of cores.
 
-This analysis was only done on the bins that had a contamination level higher than 11%.
+This analysis was only done on the bins that had a contamination level higher than 11%. The tree obtained from PhylophlAn was put through the website ["Interactive Tree of Life](https://itol.embl.de/), so we could get a graphic representation:
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
 
