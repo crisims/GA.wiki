@@ -53,20 +53,20 @@ We only find issues in the RNA data, since it is not trimmed, and this might be 
 --------
 #### Results: FastQC
 
-In this section we will be looking at the "Per base sequence quality" since, according the the fastQC manual it allows you to see if a subset of your sequences have universally low quality values
+In this section we will be looking at the "Per base sequence quality" since, according the the FastQC manual it allows you to see if a subset of your sequences have universally low quality values.
 * **DNA trimmed**:  \
-All the reads seem to have a good quality, having all of them a quality score higher than 30.
+All the reads seem to have a good quality, having all of them a quality score higher than 30, all of them are on the green area. 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_dna_trimmed.png)
 
 * **RNA untrimmed**: \
-The RNA reads on the other hand, some of them have quite low scores, reaching quality scores of 16. This might be due to overlapping of read clusters during the Illumina sequencing. So in this case it looks advisable to trim the data to try and improve its quality. 
+The RNA reads, on the other hand, some of them have quite low scores, reaching quality scores of 16. This might be due to overlapping of read clusters during the Illumina sequencing. So in this case it looks advisable to trim the data to try and improve its quality, we will do this with Trimmomatic, explained in the next section. 
 \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_rna_untrimmed.png)
 
 ------------
 #### 1.2 Trimming: Trimmomatic [Script](https://github.com/crisims/GA/blob/master/commands/1.5_Trimmomatic.sh)
 
-Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it is better to remove them. Our data is paired-end Illumina reads, so we will be using the pair-end mode Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired) [2]. The parameters used were:
+Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data, as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it is better to remove them. Our data is paired-end Illumina reads, so we will be using the "pair-end mode" Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired) [2]. The parameters used were:
 - PE: paired end mode.
 - phred33 
 - ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10
@@ -79,7 +79,7 @@ Trimmomatic is a fast, multithreaded command line tool that can be used to trim 
 #### Questions:
 
 - **How many reads have been discarded after trimming?** \
-The first time that Trimmomatic was run, 864.184 reads were discarded, but because this is 2/3 of our total RNA reads, it was decided to rerun Trimmomatic using loser parameters, so we wouldn't end up with so many discarded reads. 
+864.184 reads were discarded. 
 
 - **How can this affect your future analyses and results?** \
 Because the data is of better quality, it is expected to get more accurate results in the end. Even if we lose some information along the way, it will decrease the number of reads but will improve the degree of mappable reads.
@@ -88,14 +88,14 @@ Because the data is of better quality, it is expected to get more accurate resul
 All the sequences have a quality score higher than 30. Which is an improvement from the original results.
 
 - **What do the LEADING, TRAILING and SLIDINGWINDOW options do?**  \
-LEADING: removes bases off the start of a read, if they are below a threshold quality set. \
-TRAILING:removes bases off the end of a read, if they are below a threshold quality set. \
-SLIDING WINDOW: performs a sliding window trimming, cutting if the average quality within the window falls below the quality threshold set.
+LEADING: removes bases from the beginning of a read if they are below a threshold quality set. \
+TRAILING: removes bases from the end of a read if they are below a threshold quality set. \
+SLIDING WINDOW: performs a sliding window trimming, cutting if the average quality within the window falls below the quality threshold.
 
 #### Results: FastQC
 
 * **RNA trimmed**: Per base sequence quality \
-After trimming the RNA reads and repeating the FASTQC on the trimmed reads, they seem to have improved their quality, now all of them have quality scores higher than 30. 
+After trimming the RNA reads and repeating the FastQC on the trimmed reads, they seem to have improved their quality, now all of them have quality scores higher than 30. 
 \
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Fastqc_rna_trimmed.png)
 
@@ -106,16 +106,30 @@ After trimming the RNA reads and repeating the FASTQC on the trimmed reads, they
 #### Megahit: [Script](https://github.com/crisims/GA/blob/master/commands/2_megahit1.sh)
 
 An assembler especially designed for large and complex metagenomics NGS reads [3]. For this software we input fastaq files and get as output fasta files. Parameters used:
---kmin-1pass
---k-min 65
---k-max 105
---k-step 10
+- --kmin-1pass
+- --k-min 65
+- --k-max 105
+- --k-step 10
 
 -------
 #### Questions:
 
 - **How many contigs do you expect? How many do you obtain?** \
-In the article they utilized all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp.
+In the article they used all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp. But, because as we mentioned before, we are starting with a subset of the data we cannot expect to obtain that many. So to calculated the next command was run for both pairs:
+
+grep -c ">" final.contigs1.fa
+159944
+
+grep -c ">" final.contigs2.fa
+160003
+
+cat final.contigs1.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
+3019
+
+cat final.contigs2.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
+5621
+
+So the total number of contigs is 319.947 and the number of contigs with a length bigger than 3kbp is 8640.
 
 - **What is the difference between a ‘contig’ and a ‘unitig’?** \
 Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs . While unitigs are a type of contig consistent with all the data: reads, overlaps and mate constraints. 
