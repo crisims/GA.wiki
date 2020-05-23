@@ -155,14 +155,15 @@ I couldn't see any different characters than AGTC in my data, but if there were 
 
 #### MetaQuast: [Script](https://github.com/crisims/GA/blob/master/commands/2.5_metaq.sh)
 
-Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies [4]. For this software we input fasta files and get as output fasta files as well. 
+Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies [4]. For this software we input fasta files and get as output fasta files as well as html reports on the combined data. 
 
 
 --------
 #### Questions:
 
 - **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** \
-N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly.\ N90: is the same concept but for the cover of the 90% of the assembly.
+N50: It is the amount of all contigs from this length to greater that can cover at least half of the assembly.
+ N90: is the same concept but for the cover of the 90% of the assembly.
 
 - **How does your assembly compare with the reference assembly? What can have caused the differences?** \
 Our starting data is different, since we only have a small portion of what they used. 
@@ -194,6 +195,7 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency [5]. For this software we give as input fasta files and the output that we get are fasta files as well. Metabat formed 25 bins.
 
+Before running Metabat the fasta files obtained from Megahit were concatenated. 
 -------
 #### Questions:
 
@@ -218,8 +220,8 @@ The number of contigs in the bins is a lot lower than the total number in the as
 #### CheckM: [Script](https://github.com/crisims/GA/blob/master/commands/4_checkm.sh)
 
 CheckM provides a set of tools for assessing the quality of genomes that is very useful when working with metagenomes. It gives you several basic statistics of the genomes/bins, calculates the estimated completeness and contamination, and gives you a rough taxonomic ID [6]. This software takes as input fasta files and as output we get report files. The parameters used were:
--x fa: specifies format. 
---reduced_tree
+- -x fa: specifies format. 
+- --reduced_tree
 
 ---------
 #### Questions:
@@ -252,18 +254,20 @@ We can see that the only bins that had a contamination higher than 11% were the 
 #### Prokka: [Script](https://github.com/crisims/GA/blob/master/commands/5_prokka.sh)
 
 Prokka is a software pipeline that combines different tools for the annotation of prokaryotic genomes. It combines both structural and functional annotation by predicting and identifying genetic elements encoded in the genome [7]. This software takes as input fasta files and returns, among others gff files. The parameters used were:
---kingdom: the default setting is bacteria, but in same cases it was specified to be archaea.
---prefix: file name output.
+- --kingdom: the default setting is bacteria, but in same cases it was specified to be archaea.
+- --prefix: file name output.
 
 -----------
 #### Questions:
 
 - **What types of features are detected by the software? Which ones are more reliable a priori?** \
+Which ones are reliable!!!!!
+
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Result_prokka.png)
 
 
 - **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** \
-
+!!!!!!!!
 
 - **Why is it more difficult to do the functional annotation in eukaryotic genomes?** \
 Eukaryotic genomes, as opposed to prokaryotic, contain introns and exons, and a lot of repetitive sequences. These characteristics mean that for the eukaryotes we need to work to find the ORF, and since they go through alternative splicing you cannot predict the number of proteins based on the number of exons. Also, eukaryotes have variability in their upstream genomes. All of these make the annotation process a little more complicated. 
@@ -342,7 +346,7 @@ Is a computational pipeline for reconstructing highly accurate and resolved phyl
 -t: taxonomic predictions.
 --nproc: number of cores.
 
-This analysis was only done on the bins that had a contamination level higher than 11%. The tree obtained from PhylophlAn was put through the website ["Interactive Tree of Life](https://itol.embl.de/), so we could get a graphic representation:
+This analysis was only done on the bins that had a contamination level higher than 11%. The tree obtained from PhylophlAn was put through the website ["Interactive Tree of Life"](https://itol.embl.de/), so we could get a graphic representation:
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
 
@@ -360,17 +364,17 @@ The assignment to a wrong taxon during phylogenetic placement could increase or 
 
 ### REFERENCES
 
-1. Babraham Bioinformatics - FastQC A Quality Control tool for High Throughput Sequence Data. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/.
-2. USADELLAB.org - Trimmomatic: A flexible read trimming tool for Illumina NGS data. http://www.usadellab.org/cms/?page=trimmomatic.
-3. MEGAHIT - Metagenomics. http://www.metagenomics.wiki/tools/assembly/megahit.
-4. Mikheenko, A., Saveliev, V. & Gurevich, A. MetaQUAST: evaluation of metagenome assemblies. Bioinformatics 32, 1088–1090 (2016).
-5. berkeleylab / MetaBAT / wiki / Home — Bitbucket. https://bitbucket.org/berkeleylab/metabat/wiki/Home.
-6. Ecogenomics/CheckM. GitHub https://github.com/Ecogenomics/CheckM.
+1. Babraham Bioinformatics - FastQC A Quality Control Tool for High Throughput Sequence Data. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/.
+2. USADELLAB.Org - Trimmomatic: A Flexible Read Trimming Tool for Illumina NGS Data. http://www.usadellab.org/cms/?page=trimmomatic.
+3. MEGAHIT - Metagenomics. www.metagenomics.wiki, http://www.metagenomics.wiki/tools/assembly/megahit.
+4. Mikheenko, Alla, et al. “MetaQUAST: Evaluation of Metagenome Assemblies.” Bioinformatics, vol. 32, no. 7, Apr. 2016, pp. 1088–90. DOI.org (Crossref), doi:10.1093/bioinformatics/btv697.
+5. Berkeleylab / MetaBAT / Wiki / Home — Bitbucket. https://bitbucket.org/berkeleylab/metabat/wiki/Home.
+6. “Ecogenomics/CheckM.” GitHub. github.com, https://github.com/Ecogenomics/CheckM.
 7. Seemann, Torsten. Tseemann/Prokka. 2014. 2020. GitHub, https://github.com/tseemann/prokka.
-8. Bwa. http://bio-bwa.sourceforge.net/bwa.shtml. Accessed 22 May 2020.
+8. Bwa. http://bio-bwa.sourceforge.net/bwa.shtml.
 9. Samtools(1) Manual Page. https://pd3.github.io/www.htslib.org/doc/samtools-1.7.html. Accessed 22 May 2020.
 10. Anders, Simon, et al. HTSeq - A Python Framework to Work with High-Throughput Sequencing Data. preprint, Bioinformatics, 20 Feb. 2014. DOI.org (Crossref), doi:10.1101/002824.
-11. Biobakery / Biobakery / Wiki / Phylophlan — Bitbucket. https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes. Accessed 22 May 2020.
+11. Biobakery / Biobakery / Wiki / Phylophlan — Bitbucket. https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes.
 
 
 
