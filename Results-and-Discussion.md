@@ -351,9 +351,12 @@ Is a computational pipeline for reconstructing highly accurate and resolved phyl
 
 This analysis was only done on the bins that had a contamination level higher than 11%. The tree obtained from PhylophlAn was put through the website ["Interactive Tree of Life"](https://itol.embl.de/), so we could get a graphic representation:
 
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
+
+In this phylogeny tree, looking at the different bins that went through this software we chose the closest taxonomic ID to each of the bin, in some cases the same taxonomic ID was assigned to different bins, as we can see in the table below:
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan2.png)
 
-![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
+The species behind each taxonomic ID were extracted from the file ppafull.tax.tx inside the data folder created to run the software Phylophlan.
 
 -------
 #### Questions: 
