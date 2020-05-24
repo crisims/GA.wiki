@@ -343,8 +343,8 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 ## 8. Phylogenetic placement
 #### Phylophlan: [Script](https://github.com/crisims/GA/blob/master/commands/8_phylophlan.sh)
 Is a computational pipeline for reconstructing highly accurate and resolved phylogenetic trees based on whole-genome sequence information. It is especially indicated for metagenomic analyses [11]. For this software the input is a genome file + fasta files, the output is a Newick Tree and a PhyloXML file. The parameters used were:
--t: taxonomic predictions.
---nproc: number of cores.
+- -t: taxonomic predictions.
+- --nproc: number of cores.
 
 ---------
 #### Results:
