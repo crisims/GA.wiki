@@ -308,6 +308,7 @@ In eukaryotes the alternative splicing is going to get rid of the introns, which
 
 
 - **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?** \
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_bwa.png)
 
 
 - **What do you interpret from your read coverage differences across the genome?** \
@@ -353,8 +354,8 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 #### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
 Python script for this. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained the result:
-Expressed genes: 265 (29.3%)
-Unexpressed genes: 636 (70.6%)
+- Expressed genes: 265 (29.3%)
+- Unexpressed genes: 636 (70.6%)
 
 Regardless, in many of the other bins the result obtained was that the vast majority of genes were unexpressed. 
 
