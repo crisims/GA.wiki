@@ -13,8 +13,6 @@ Basic analyses done (in the following order):
 - Read counting -> HTSeq
 - Phylogenetic placement -> Phylophlan
 
-Extra analyses:
-
 ---------
 
 ## 1. Reads preprocessing
@@ -299,38 +297,15 @@ Samtools is a set of utilities that manipulate alignments in the BAM format. It 
 #### Questions:
 
 - **What percentage of your reads map back to your contigs? Why do you think that is?** \
-
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_bwa.png)
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
 In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. I believe for both projects sequencing errors in RNA or DNA could be an issue.
 
-- **What percentage of reads map to genes?** \
-
-
-- **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?** \
-![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_bwa.png)
-
-
 - **What do you interpret from your read coverage differences across the genome?** \
 The variation in the percentages of the bins can either be explained by a difference in transcription activity or the abundance of the bins. Without DNA Mapping in comparison it is not possible to say if the reads coverage difference comes from different DNA or relatively different RNA levels. 
 
-- **Do you see big differences between replicates?** \
-
 - **What is the structure of a SAM file, and how does it relate to a BAM file?** \
-
-
-- **What is the structure of vcf and bcf files?** \
-
-
-- **How many SNPs and INDELs do you get?** \
-
-- **How is the quality of those variants?** \
-
-
-- **What is the difference between the variant quality, the mapping quality and the fastq quality?** \
-
-
-- **How are these variantes distributed along the genome?** \
 
 -----------
 
@@ -348,7 +323,6 @@ Parameters used:
 - -s no: whether the data is from a strand-specific assay. The default is yes, so we change it to no. 
 
 Additionally, the sorted BAM-file as well as the GFF-file from the annotation were given as inputs. As Htseq will complain about nucleotide sequences being present in the GFF-file, those were removed simultaneously when running Htseq. Htseq was run twice for each bin, as one bin has t
-
 
 ---------
 #### Questions:
