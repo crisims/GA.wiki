@@ -297,6 +297,7 @@ Samtools is a set of utilities that manipulate alignments in the BAM format. It 
 #### Questions:
 
 - **What percentage of your reads map back to your contigs? Why do you think that is?** \
+The results presented on the table were calculated using the "flagstag" parameter from samtools.  
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_bwa.png)
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
@@ -383,15 +384,3 @@ The assignment to a wrong taxon during phylogenetic placement could increase or 
 9. Samtools(1) Manual Page. https://pd3.github.io/www.htslib.org/doc/samtools-1.7.html. Accessed 22 May 2020.
 10. Anders, Simon, et al. HTSeq - A Python Framework to Work with High-Throughput Sequencing Data. preprint, Bioinformatics, 20 Feb. 2014. DOI.org (Crossref), doi:10.1101/002824.
 11. Biobakery / Biobakery / Wiki / Phylophlan — Bitbucket. https://bitbucket.org/biobakery/biobakery/wiki/phylophlan#rst-header-phylogenetic-tree-building-with-any-sets-of-genomes.
-
-
-
-
-
-
-
-
-
-
-
-
