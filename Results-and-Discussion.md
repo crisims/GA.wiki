@@ -315,6 +315,22 @@ The variation in the percentages of the bins can either be explained by a differ
 
 - **Do you see big differences between replicates?** \
 
+- **What is the structure of a SAM file, and how does it relate to a BAM file?** \
+
+
+- **What is the structure of vcf and bcf files?** \
+
+
+- **How many SNPs and INDELs do you get?** \
+
+- **How is the quality of those variants?** \
+
+
+- **What is the difference between the variant quality, the mapping quality and the fastq quality?** \
+
+
+- **How are these variantes distributed along the genome?** \
+
 -----------
 
 ## 7. Read Counting
@@ -336,9 +352,17 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 ---------
 #### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
-Python script for this. Most of the genes are not expressed just by looking at it roughly. Counts for gene expressed!!
+Python script for this. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained the result:
+Expressed genes: 265 (29.3%)
+Unexpressed genes: 636 (70.6%)
+
+Regardless, in many of the other bins the result obtained was that the vast majority of genes were unexpressed. 
 
 - **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?** \
+We can't make accurate interpretations since many of the protein that are highly expressed aren't identified by Prokka, and therefore the different bins can't be compared. The identified genes are present everywhere and don't let is infer conclusion about the metabolism.
+
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_htseq.png)
+
 
 -------------
 
@@ -356,7 +380,7 @@ This analysis was only done on the bins that had a contamination level higher th
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
 
 In this phylogeny tree, looking at the different bins that went through this software we chose the closest taxonomic ID to each of the bin, in some cases the same taxonomic ID was assigned to different bins, as we can see in the table below:
-![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan2.png)
+![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan_2.png)
 
 The species behind each taxonomic ID were extracted from the file ppafull.tax.tx inside the data folder created to run the software Phylophlan.
 
