@@ -195,7 +195,8 @@ Metaquast uses a predefined number of databases, so it is possible that the refe
 
 After assembling reads, we have to distinguish the different organisms that are present in our sample. For this task, we used Metabat, a metagenome binning software which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency [5]. For this software we give as input fasta files and the output that we get are fasta files as well. Metabat formed 25 bins.
 
-Before running Metabat the fasta files obtained from Megahit were concatenated. 
+Before running Metabat the fasta files obtained from Megahit were concatenated.
+
 -------
 #### Questions:
 
@@ -310,7 +311,7 @@ In eukaryotes the alternative splicing is going to get rid of the introns, which
 
 
 - **What do you interpret from your read coverage differences across the genome?** \
-
+The variation in the percentages of the bins can either be explained by a difference in transcription activity or the abundance of the bins. Without DNA Mapping in comparison it is not possible to say if the reads coverage difference comes from different DNA or relatively different RNA levels. 
 
 - **Do you see big differences between replicates?** \
 
@@ -335,6 +336,7 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 ---------
 #### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
+Python script for this. Most of the genes are not expressed just by looking at it roughly. Counts for gene expressed!!
 
 - **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?** \
 
