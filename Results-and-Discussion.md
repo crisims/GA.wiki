@@ -362,11 +362,10 @@ The species behind each taxonomic ID were extracted from the file ppafull.tax.tx
 #### Questions: 
 
 - **How precise are the taxonomic ID’s you got? How could you improve them?** \
-You could improve it: Several databases exist that are especially used for the assignment of taxonomic IDs. A percentage of assigned IDs will be faulty and disagree with each other. Using several databases for the same dataset could be used to get a consensus on taxonomic IDs and therefore make the result more trustworthy
-
+The taxonomic IDs obtained give us information up to the species classification, therefore the information is more precise than the results obtained from CheckM, that only gave information about the kingdom in the majority of the cases. This information could be improved using other databases that already exist and that are specially used for the assignment of taxonomic IDs, comparing the results of different databases for the same dataset can lead us to a consensus taxonomic ID and make the results more reliable. 
 
 - **What are the implications of erroneous IDs to the analyses?** \
-The assignment to a wrong taxon during phylogenetic placement could increase or decrease the predicted abundance of a species in further analysis of the DNA samples making assumptions of the composition of microbes possibly wrong. This could then lead to the wrong conclusion. As an example for this paper, it could mean that microbes are "found" in the dead zone which would not actually be able to survive there.
+The assignment to a wrong taxon during phylogenetic placement could increase or decrease the predicted abundance of a species in further analysis of the DNA samples making assumptions of the composition of microbes possibly wrong, this could then lead to the wrong conclusion. For example, in this paper it could mean that microbes are "found" in the dead zone which would not actually be able to survive there.
 
 ----------
 
