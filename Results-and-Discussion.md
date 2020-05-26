@@ -332,14 +332,14 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 ---------
 #### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
-Python script for this. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained these results:
+Python script for this!!. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained these results:
 
 | Sample | Expressed genes | Unexpressed genes |
 |--------|-------------------|-------------------|
 | Result_pair1 SRR4342129 | 160 (17.7%) | 740 (82%)  |
 | Result_pair2 SRR4342133 | 265 (29.3%) |  636 (70.6%)  |
 
-Regardless, in many of the other bins the result obtained was that the vast majority of genes were unexpressed. 
+Looking at the results from Bin 1 we could say that an average of about 23% genes are expressed both in the Oxi and Hypoxic conditions. However, the results vary vastly in between the different bins. 
 
 - **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?** \
 We can't make accurate interpretations since many of the protein that are highly expressed aren't identified by Prokka, and therefore the different bins can't be compared. The identified genes are present everywhere and don't let is infer conclusion about the metabolism.
