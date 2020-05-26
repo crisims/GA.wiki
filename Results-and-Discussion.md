@@ -19,9 +19,9 @@ Basic analyses done (in the following order):
 
 #### 1.1 Quality Control: FastQC [Script](https://github.com/crisims/GA/blob/master/commands/1_fastqc.sh)
 
-FastQC will evaluate the quality of our starting data, before we perform any other analysis. So, we can have
+FastQC will evaluate the quality of the starting data, before we perform any other analysis. So, we can have
 an idea of what our reads look like and, if necessary, we could trim low quality parts. FastQC takes as input fastqc files and outputs a report with graphic representations of the reads [1]. The parameters used were:
-- -f fastqc: format.
+- -f fastqc: format we are using.
 - -t 2: number of threads. 
 - -o /path: path for the output data.
 
@@ -66,7 +66,7 @@ The RNA reads, on the other hand, some of them have quite low scores, reaching q
 
 Trimmomatic is a fast, multithreaded command line tool that can be used to trim and crop Illumina (FASTQ) data, as well as to remove adapters. These adapters can be a real problem depending on the library preparation and downstream application, so it is better to remove them. Our data is paired-end Illumina reads, so we will be using the "pair-end mode" Trimmomatic offers, which takes as input two files and produces four output files (two paired and two unpaired) [2]. The parameters used were:
 - PE: paired end mode.
-- phred33 
+- phred33: quality score. 
 - ILLUMINACLIP:$TRIMMOMATIC_HOME/adapters/TruSeq3-PE.fa:2:30:10
 - LEADING:3
 - TRAILING:3
@@ -103,7 +103,7 @@ After trimming the RNA reads and repeating the FastQC on the trimmed reads, they
 
 #### Megahit: [Script](https://github.com/crisims/GA/blob/master/commands/2_megahit1.sh)
 
-An assembler especially designed for large and complex metagenomics NGS reads [3]. For this software we input fastaq files and get as output fasta files. Parameters used:
+An assembler especially designed for large and complex metagenomics NGS reads [3]. For this software we input fastaq files and get as output fasta files, containing contigs. Megahit was run on the DNA data, SRR4342129 and SRR4342133. The parameters used were:
 - --kmin-1pass
 - --k-min 65
 - --k-max 105
@@ -113,7 +113,7 @@ An assembler especially designed for large and complex metagenomics NGS reads [3
 #### Questions:
 
 - **How many contigs do you expect? How many do you obtain?** \
-In the article they used all the reads producing 28,080 contigs > 3 kbp totaling 217,715,956 bp. But, because as we mentioned before, we are starting with a subset of the data we cannot expect to obtain that many. So to calculated the next command was run for both pairs:
+In the article they used all the reads producing 28,080 contigs bigger than 3 kbp, in total 217,715,956 bp. But, because as we mentioned before, we are starting with a subset of the data, we cannot expect to obtain that many. So to calculate it the next command was run for both pairs:
 
 grep -c ">" final.contigs1.fa
 159944
@@ -127,19 +127,16 @@ cat final.contigs1.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
 cat final.contigs2.fa | grep -v ">" | awk 'length($0) > 3000' | wc -l
 5621
 
-So the total number of contigs is 319.947 and the number of contigs with a length bigger than 3kbp is 8640.
+So the total number of contigs is 319,947 and the number of contigs with a length bigger than 3kbp is 8,640.
 
 - **What is the difference between a ‘contig’ and a ‘unitig’?** \
-Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs . While unitigs are a type of contig consistent with all the data: reads, overlaps and mate constraints. 
+Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs . Unitigs are a type of contig consistent with all the data: reads, overlaps and mate constraints. 
 
 - **What is the difference between a ‘contig’ and a ‘scaffold’?** \
 A scaffold is an ordered and oriented set of one or more contigs with distances assigned to the gaps between contigs. Each gap distance is computed from mate pairs that are anchored in neighbor contigs and span the gap.
 
 - **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?** \
-A k-mer is a subsequence of length k contained inside a biological sequence. The structure of an assembly is highly based on the k-mer size. **Small k-mers** produce short contigs with lots of connections and **large k-mers** result in longer contigs with fewer connections. For this reason, the ideal k-mer size depends on the sequence length (in this case 50-101 pb), a good k-mer size for a sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the assembly multiple times with different k-mers, in this case we used k-min 65, and k-max 105.
-
-- **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?** \
-I guess is the same thing as we did manually doing first FASTQC and then improving the reads with Trimmomatic. 
+A k-mer is a subsequence of length k contained inside a biological sequence. The structure of an assembly is highly based on the k-mer size. **Small k-mers** produce short contigs with lots of connections and **large k-mers** result in longer contigs with fewer connections. For this reason, the ideal k-mer size depends on the sequence length (in this case 50-101 pb), a good k-mer size for a sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the assembly multiple times with different k-mers, in this case we used k-min 65, and k-max 105. 
 
 - **Can you see any other letter apart from AGTC in your assembly? If so, what are those**? \
 I couldn't see any different characters than AGTC in my data, but if there were different characters does would represent an "ambiguous nucleotide", a gap or just "N" for any base. 
@@ -150,7 +147,7 @@ I couldn't see any different characters than AGTC in my data, but if there were 
 
 #### MetaQuast: [Script](https://github.com/crisims/GA/blob/master/commands/2.5_metaq.sh)
 
-Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies [4]. For this software we input fasta files and get as output fasta files as well as html reports on the combined data. 
+Evaluates how good a newly generated genome assembly is. It can work both with and without a reference genome to compare with, and accepts multiple assemblies [4]. The contigs produced during the assembly are compared to reference sequences. For this software we input fasta files and get as output fasta files as well as html reports on the data. 
 
 
 --------
@@ -161,26 +158,29 @@ N50: It is the amount of all contigs from this length to greater that can cover 
  N90: is the same concept but for the cover of the 90% of the assembly.
 
 - **How does your assembly compare with the reference assembly? What can have caused the differences?** \
-Our starting data is different, since we only have a small portion of what they used. 
+Our starting data is different, since we only have a small portion of what they used, the number of contigs that we have is inferior and the overall coverage is going to be less. 
 
 - **Why do you think your assembly is better/worse than the public one?** \
-I believe the public one is better as they are working with longer contigs. 
+I believe the public one is better as they are working with longer contigs and more data. 
 
 - **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?** \
-Metaquast uses a predefined number of databases, so it is possible that the reference genomes the tool used were not a good match for our assembly. This is to be expected since our samples contained uncultivated bacteria, meaning that possible genomes in our samples may not yet be available in public databases.
+Metaquast uses a predefined number of databases, so it is possible that the reference genomes the tool used were not a good match for our assembly. This is to be expected since our samples contained uncultivated bacteria, meaning that possible genomes in our samples may not yet be available in public databases. So, it doesn't necessarily mean our assembly is bad. 
 
 ---------
 
-#### Results:
+#### Results from SRR4342133:
 
 **Contigs sizes:**
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_Contigs_stats.png)
 
+As already mentioned before, in the reference paper they were working with more data and bigger contigs, and in the above table we can see how the vast majority of our contigs are have a length inferior to 1kbp.
+
 **Contigs that map back to the reference genomes:**
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Metaq_contigs_and_reference_genomes.png)
 
+As we can see in the table above, not many of the reads mapped back to the genome. Some of our samples may not be in the databases that MetaQuast used during the analysis, so this results doesn't have to mean that our assembly is bad. 
 
 ------
 
