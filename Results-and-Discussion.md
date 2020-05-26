@@ -207,7 +207,9 @@ Before running Metabat the fasta files obtained from Megahit were concatenated.
 | Result_pair1 SRR4342129 | 159944 | Total  |
 | Result_pair2 SRR4342133 | 160003 |  10584  |
 
-The number of contigs in the bins is a lot lower than the total number in the assembly. This is due to the filters used while running MetaBat. Many contigs were excluded mainly because of a set minimum length of 2500 bp.
+*There's only one result for Metabat since the files were concatenated. 
+
+The number of contigs in the bins (10584) is a lot lower than the total number in the assembly (159944 + 160003). This is due to the filters used while running MetaBat. Many contigs were excluded mainly because of the minimum length of 2500 bp set by Metabat as default.
 
 ------------
 
@@ -241,7 +243,8 @@ Because we are working with metagenomes having a rough ID can be quite helpful t
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_checkm.png)
 
-We can see that the only bins that had a contamination higher than 11% were the following: 1 2 3 6 8 9 14 17 18 19 20 21 22 23 24 25
+From CheckM we obtain a lot of parameters, as seen on the table above, but we want to focus specially on the completeness and contamination. These two features will give us an idea of the quality of the bin. So, for the next analyses instead of using all of the bins we only used those that have more less a low level of contamination and a high level of completeness. We drew the line at 11.11% of contamination, since the bin 1 had that level of contamination and a 46.94 of completeness, which for both parameters is not ideal but still is good enough. 
+We can see that the only bins that had a contamination higher than 11% were the following: 1 2 3 6 8 9 14 17 18 19 20 21 22 23 24 25. And this bins are the ones we will use on the following analyses. 
 
 ---------
 
@@ -269,7 +272,7 @@ A gene is assigned the "hypothetical protein" tag when the software is not able 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_prokka_hyproteins.png)
 
 - **How can you evaluate the quality of the obtained functional annotation?** \
-You could always try another annotation software to see if the results are somewhat similar and therefore if they can be trusted. Also, the e-value should be kept in mind to evaluate how significant are the results, the lower the e-value the more significant the results is. 
+You could always try another annotation software to see if the results are somewhat similar and therefore if they can be trusted. Also, the e-value should be kept in mind to evaluate how significant are the results, the lower the e-value the more significant the results are. 
 
 - **How comparable are the results obtained from two different structural annotation softwares?** \
 In our case, since we are working with a metagenome that has no reference genome, it would be complicated to compare the two softwares. Nevertheless, the comparison for other type of data is possible if the reference genome is annotated, and to do the comparison we would look at the number of tRNA or the matching start and end of CDSs, for example. 
@@ -287,6 +290,8 @@ Samtools is a set of utilities that manipulate alignments in the BAM format. It 
 - samtools sort
 - samtools flagstag
 
+This softwares will tells us how the genes are expressed in the different bins by mapping against the RNA reads. And because we are the RNA reads are from the oxic and hypoxic environments this will give us information on how the genes are expressed in different conditions.
+
 --------
 #### Questions:
 
@@ -297,7 +302,7 @@ The results presented on the table were calculated using the "flagstag" paramete
 The reads that are from the pair SRR4342137 are from the Oxic environment, while the reads from the pair SRR4342139 are from the Hypoxic environment. With this software we are able to see how the two environments will affect the protein activity. However, with just this data it is complicated to draw any relevant conclusions, we would need more statistical power. 
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
-In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. I believe for both projects sequencing errors in RNA or DNA could be an issue.
+In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. An issue that could affect both would be repeated sequences. I believe for both projects sequencing errors in RNA or DNA could be an issue.
 
 - **What do you interpret from your read coverage differences across the genome?** \
 The variation in the percentages of the bins can either be explained by a difference in transcription activity or the abundance of the bins. Without DNA Mapping in comparison it is not possible to say if the reads coverage difference comes from different DNA or relatively different RNA levels. 
@@ -309,9 +314,9 @@ SAM (Sequence Alignment Map) is a text based format composed by eleven fields, p
 
 ## 7. Read Counting
 #### HTSeq: [Script](https://github.com/crisims/GA/blob/master/commands/7_htseq.sh)
-After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contigs, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis [10].
+After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contig, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis [10].
 
-This analysis was only done on the bins that had a contamination level higher than 11%.
+This analysis was only done on the bins that had a contamination level lower than 11%.
 
 Parameters used:
 - -f bam: format of the input. In our case BAM.
@@ -329,14 +334,18 @@ The expressed genes were calculated with this [script](https://github.com/crisim
 
 | Sample | Expressed genes | Unexpressed genes |
 |--------|-------------------|-------------------|
-| Result_pair1 SRR4342129 | 160 (17.7%) | 740 (82%)  |
-| Result_pair2 SRR4342133 | 265 (29.3%) |  636 (70.6%)  |
+| SRR4342137 | 160 (17.7%) | 740 (82%)  |
+| SRR4342139 | 265 (29.3%) |  636 (70.6%)  |
 
 Looking at the results from Bin 1 we could say that an average of about 23% genes are expressed both in the Oxi and Hypoxic conditions. However, the results vary vastly in between the different bins. 
 
 - **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?** \
 We can't make accurate interpretations since many of the protein that are highly expressed aren't identified by Prokka, and therefore the different bins can't be compared. The identified genes are present everywhere and don't let is infer conclusion about the metabolism.
 
+--------
+#### Results:
+
+In the following table we can see the most expressed genes obtained from the bin 1 SRR4342139:
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_htseq.png)
 
 
@@ -351,7 +360,7 @@ Is a computational pipeline for reconstructing highly accurate and resolved phyl
 ---------
 #### Results:
 
-This analysis was only done on the bins that had a contamination level higher than 11%. The tree obtained from PhylophlAn was put through the website ["Interactive Tree of Life"](https://itol.embl.de/), so we could get a graphic representation:
+This analysis was only done on the bins that had a contamination level lower than 11%. The tree obtained from PhylophlAn was put through the website ["Interactive Tree of Life"](https://itol.embl.de/), so we could get a graphic representation:
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_phylophlan.png)
 
