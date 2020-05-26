@@ -141,10 +141,7 @@ A k-mer is a subsequence of length k contained inside a biological sequence. The
 - **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?** \
 I guess is the same thing as we did manually doing first FASTQC and then improving the reads with Trimmomatic. 
 
-- **How different do different assemblers perform for the same data?** \
-LOOK THIS UP!!
-
-- **Can you see any other letter appart from AGTC in your assembly? If so, what are those**? \
+- **Can you see any other letter apart from AGTC in your assembly? If so, what are those**? \
 I couldn't see any different characters than AGTC in my data, but if there were different characters does would represent an "ambiguous nucleotide", a gap or just "N" for any base. 
 
 ---------
@@ -167,7 +164,7 @@ N50: It is the amount of all contigs from this length to greater that can cover 
 Our starting data is different, since we only have a small portion of what they used. 
 
 - **Why do you think your assembly is better/worse than the public one?** \
- !!!!!!!
+I believe the public one is better as they are working with longer contigs. 
 
 - **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?** \
 Metaquast uses a predefined number of databases, so it is possible that the reference genomes the tool used were not a good match for our assembly. This is to be expected since our samples contained uncultivated bacteria, meaning that possible genomes in our samples may not yet be available in public databases.
@@ -260,13 +257,9 @@ Prokka is a software pipeline that combines different tools for the annotation o
 #### Questions:
 
 - **What types of features are detected by the software? Which ones are more reliable a priori?** \
-Which ones are reliable!!!!!
+The software gives information on contigs, bases, CDS, rRNA, tmRNA, tRNA, and repeat regions. The most reliable ones might be the RNAs since those are encoded by highly conserved regions, and would be less susceptible to change. We can see the results obtained in the following table:
 
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Result_prokka.png)
-
-
-- **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** \
-!!!!!!!!
 
 - **Why is it more difficult to do the functional annotation in eukaryotic genomes?** \
 Eukaryotic genomes, as opposed to prokaryotic, contain introns and exons, and a lot of repetitive sequences. These characteristics mean that for the eukaryotes we need to work to find the ORF, and since they go through alternative splicing you cannot predict the number of proteins based on the number of exons. Also, eukaryotes have variability in their upstream genomes. All of these make the annotation process a little more complicated. 
@@ -332,7 +325,7 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 ---------
 #### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
-Python script for this!!. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained these results:
+The expressed genes were calculated with this [script](https://github.com/crisims/GA/blob/master/commands/calculating_expressed.py). Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained these results:
 
 | Sample | Expressed genes | Unexpressed genes |
 |--------|-------------------|-------------------|
