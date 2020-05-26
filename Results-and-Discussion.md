@@ -292,6 +292,7 @@ The algorithm that we used was BWA-MEM, which is the latest, is generally recomm
 Samtools is a set of utilities that manipulate alignments in the BAM format. It imports from and exports to the SAM (Sequence Alignment/Map) format, does sorting, merging and indexing, and allows to retrieve reads in any regions swiftly [9]. Parameters used:
 - samtools view
 - samtools sort
+- samtools flagstag
 
 --------
 #### Questions:
@@ -300,6 +301,8 @@ Samtools is a set of utilities that manipulate alignments in the BAM format. It 
 The results presented on the table were calculated using the "flagstag" parameter from samtools.  
 ![alt text](https://github.com/crisims/GA/raw/master/screenshots/Results_bwa.png)
 
+The reads that are from the pair SRR4342137 are from the Oxic environment, while the reads from the pair SRR4342139 are from the Hypoxic environment. With this software we are able to see how the two environments will affect the protein activity. However, with just this data it is complicated to draw any relevant conclusions, we would need more statistical power. 
+
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** \
 In eukaryotes the alternative splicing is going to get rid of the introns, which may cause an incorrect mapping. I believe for both projects sequencing errors in RNA or DNA could be an issue.
 
@@ -307,6 +310,7 @@ In eukaryotes the alternative splicing is going to get rid of the introns, which
 The variation in the percentages of the bins can either be explained by a difference in transcription activity or the abundance of the bins. Without DNA Mapping in comparison it is not possible to say if the reads coverage difference comes from different DNA or relatively different RNA levels. 
 
 - **What is the structure of a SAM file, and how does it relate to a BAM file?** \
+SAM (Sequence Alignment Map) is a text based format composed by eleven fields, plus other optional fields, while BAM (Binary Alignment Map) is a binary format, both of them are used to store sequence data. SAM files are very heavy and that's why we transformed them to the BAM format, also the BAM format is easier to read by the human eye and easier to process by certain processing programs - such as awk, sed and python. [Click here](http://samtools.github.io/hts-specs/SAMv1.pdf) to see examples on how the structures look.
 
 -----------
 
@@ -328,9 +332,12 @@ Additionally, the sorted BAM-file as well as the GFF-file from the annotation we
 ---------
 #### Questions:
 - **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** \
-Python script for this. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained the result:
-- Expressed genes: 265 (29.3%)
-- Unexpressed genes: 636 (70.6%)
+Python script for this. Most of the genes are not expressed just by looking at it roughly. In bin 1 for example we obtained these results:
+
+| Sample | Expressed genes | Unexpressed genes |
+|--------|-------------------|-------------------|
+| Result_pair1 SRR4342129 | 160 (17.7%) | 740 (82%)  |
+| Result_pair2 SRR4342133 | 265 (29.3%) |  636 (70.6%)  |
 
 Regardless, in many of the other bins the result obtained was that the vast majority of genes were unexpressed. 
 
